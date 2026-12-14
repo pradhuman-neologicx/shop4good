@@ -26,7 +26,7 @@ export class RegisterComponent implements OnInit, OnDestroy {
       title: 'Kids Education',
       subtitle: 'Education & schooling',
       foundation: 'The Earth Saviours Foundation',
-      image: 'assets/images/Kids card photo.jpg',
+      image: 'assets/images/Smiling_Classroom.png',
       bgColor: '#1e3a8a'
     },
     {
@@ -34,7 +34,7 @@ export class RegisterComponent implements OnInit, OnDestroy {
       title: 'Women Empowerment',
       subtitle: 'Skills & independence',
       foundation: 'PraveenLata Sansthan Foundation',
-      image: 'assets/images/Women card image.jpg',
+      image: 'assets/images/women.png',
       bgColor: '#d2386c'
     },
     {
@@ -42,7 +42,7 @@ export class RegisterComponent implements OnInit, OnDestroy {
       title: 'Senior Citizen Care',
       subtitle: 'Elderly care & comfort',
       foundation: 'The Earth Saviours Foundation',
-      image: 'assets/images/Senior Citizen Card Image.jpg',
+      image: 'assets/images/senior.png',
       bgColor: '#4a8dd6'
     },
     {
@@ -50,7 +50,7 @@ export class RegisterComponent implements OnInit, OnDestroy {
       title: 'Animal Welfare',
       subtitle: 'Rescue & animal health',
       foundation: 'The Earth Saviours Foundation',
-      image: 'assets/images/Dog Card photo.jpg',
+      image: 'assets/images/pets.png',
       bgColor: '#245e55'
     }
   ];

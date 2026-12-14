@@ -272,7 +272,7 @@ export class CustomerProfileComponent implements OnInit {
       title: 'Kids Education',
       subtitle: 'Brighter minds for a brighter tomorrow',
       foundation: 'The Earth Saviours Foundation',
-      image: 'assets/images/Kids card photo.jpg',
+      image: 'assets/images/Smiling_Classroom.png',
       bgColor: '#1e3a8a'
     };
   }

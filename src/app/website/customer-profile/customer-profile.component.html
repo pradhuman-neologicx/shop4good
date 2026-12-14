@@ -3,727 +3,672 @@
 
   <!-- Loader Overlay -->
   @if (isLoading) {
-    <div class="fixed inset-0 bg-white/70 backdrop-blur-xs z-[100] flex items-center justify-center">
-      <div class="animate-spin rounded-full h-10 w-10 border-3 border-[#087F6A] border-t-transparent"></div>
-    </div>
+  <div class="fixed inset-0 bg-white/70 backdrop-blur-xs z-[100] flex items-center justify-center">
+    <div class="animate-spin rounded-full h-10 w-10 border-3 border-[#087F6A] border-t-transparent"></div>
+  </div>
   }
 
   <!-- ═══════════════════════════════════════════════════════════════ -->
   <!-- VIEW 1: MY PROFILE (Default)                                   -->
   <!-- ═══════════════════════════════════════════════════════════════ -->
   @if (!isEditing) {
-    <main class="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 xl:px-24 py-6 sm:py-8 lg:pt-12 lg:pb-24">
-      
-      <!-- Desktop Page Heading (Figma) -->
-      <h1 class="text-2xl sm:text-3xl font-bold text-[#08265C] font-heading mb-6 hidden lg:block">
-        My Profile
-      </h1>
+  <main class="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 xl:px-24 py-6 sm:py-8 lg:pt-12 lg:pb-24">
 
-      <!-- Responsive Layout: Ordered Single Column on Mobile, 2 Columns on Desktop (Figma: ~380px left / ~796px right) -->
-      <div class="profile-layout-container flex flex-col lg:grid lg:grid-cols-12 gap-6 lg:gap-6 items-stretch lg:items-start">
-        
-        <!-- ── LEFT COLUMN (Desktop: 4-5 Cols) ── -->
-        <div class="profile-col-left contents lg:flex lg:flex-col lg:col-span-5 xl:col-span-4 lg:gap-5">
-          
-          <!-- 1. User Header Card (Mobile: 1st / Desktop: Left Col 1st) -->
-          <div class="profile-section-user w-full bg-[#FAF7F2] lg:bg-white rounded-[22px] lg:rounded-[24px] p-4 sm:p-5 lg:p-7 flex items-center lg:flex-col lg:text-center gap-4 lg:gap-0 border border-[#F2EDE4]/80 lg:border-gray-100 shadow-2xs">
-            <div class="w-16 h-16 sm:w-20 sm:h-20 lg:w-24 lg:h-24 rounded-full overflow-hidden shrink-0 border-2 border-white shadow-xs bg-gray-200 lg:mb-2">
-              <img 
-                [src]="avatarPreview || user?.avatar_url || 'assets/images/umeed_singh.jpg'" 
-                alt="User Photo" 
-                class="w-full h-full object-cover" 
-              />
-            </div>
-            <div class="flex-1 min-w-0 lg:w-full lg:flex lg:flex-col lg:items-center">
-              <h2 class="text-lg sm:text-xl font-bold text-[#08265C] font-heading leading-tight truncate lg:mb-1">
-                {{ user?.name || 'Umeed Singh' }}
-              </h2>
-              <p class="text-xs sm:text-sm text-gray-500 truncate mt-0.5 lg:mt-0 lg:mb-2.5">
-                {{ user?.email || 'ummeds@gmail.com' }}
-              </p>
-              
-              <!-- Mobile Phone String -->
-              <p class="lg:hidden text-xs sm:text-sm text-gray-500 truncate mt-0.5">
-                {{ user?.mobile || user?.phone || '+91 98XXXXXX32' }}
-              </p>
-              <!-- Desktop Phone Pill (Figma) -->
-              <div class="hidden lg:inline-flex items-center px-3.5 py-1 bg-[#F8F9FA] border border-gray-200/80 rounded-full text-xs text-gray-600 font-medium mb-4">
-                {{ user?.mobile || user?.phone || '+91 98XXXXXX32' }}
-              </div>
+    <!-- Desktop Page Heading (Figma) -->
+    <h1 class="text-2xl sm:text-3xl font-bold text-[#08265C] font-heading mb-6 hidden lg:block">
+      My Profile
+    </h1>
 
-              <!-- Mobile Edit Link -->
-              <button 
-                type="button" 
-                (click)="toggleEdit()"
-                class="lg:hidden text-xs sm:text-sm font-semibold text-[#087F6A] hover:text-[#066c5a] inline-flex items-center gap-1 mt-1 cursor-pointer transition-colors"
-              >
-                <span>Edit profile</span>
-                <i class="fa-solid fa-chevron-right text-[10px]"></i>
-              </button>
+    <!-- Responsive Layout: Ordered Single Column on Mobile, 2 Columns on Desktop (Figma: ~380px left / ~796px right) -->
+    <div
+      class="profile-layout-container flex flex-col lg:grid lg:grid-cols-12 gap-6 lg:gap-6 items-stretch lg:items-start">
 
-              <!-- Desktop Edit Profile Pill Button (Figma) -->
-              <button 
-                type="button" 
-                (click)="toggleEdit()"
-                class="hidden lg:inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 hover:border-gray-300 bg-white hover:bg-gray-50 text-xs font-semibold text-gray-700 transition-colors shadow-2xs cursor-pointer"
-              >
-                <i class="fa-solid fa-pen text-[10px] text-gray-500"></i>
-                <span>Edit Profile</span>
-                <i class="fa-solid fa-chevron-right text-[9px] text-gray-400"></i>
-              </button>
-            </div>
+      <!-- ── LEFT COLUMN (Desktop: 4-5 Cols) ── -->
+      <div class="profile-col-left contents lg:flex lg:flex-col lg:col-span-5 xl:col-span-4 lg:gap-5">
+
+        <!-- 1. User Header Card (Mobile: 1st / Desktop: Left Col 1st) -->
+        <div
+          class="profile-section-user w-full bg-[#FAF7F2] lg:bg-white rounded-[22px] lg:rounded-[24px] p-4 sm:p-5 lg:p-7 flex items-center lg:flex-col lg:text-center gap-4 lg:gap-0 border border-[#F2EDE4]/80 lg:border-gray-100 shadow-2xs">
+          <div
+            class="w-16 h-16 sm:w-20 sm:h-20 lg:w-24 lg:h-24 rounded-full overflow-hidden shrink-0 border-2 border-white shadow-xs bg-gray-200 lg:mb-2">
+            <img [src]="avatarPreview || user?.avatar_url || 'assets/images/umeed_singh.jpg'" alt="User Photo"
+              class="w-full h-full object-cover" />
           </div>
+          <div class="flex-1 min-w-0 lg:w-full lg:flex lg:flex-col lg:items-center">
+            <h2 class="text-lg sm:text-xl font-bold text-[#08265C] font-heading leading-tight truncate lg:mb-1">
+              {{ user?.name || 'Umeed Singh' }}
+            </h2>
+            <p class="text-xs sm:text-sm text-gray-500 truncate mt-0.5 lg:mt-0 lg:mb-2.5">
+              {{ user?.email || 'ummeds@gmail.com' }}
+            </p>
 
-          <!-- 2. Your Cause Section (Mobile: 2nd / Desktop: Left Col 2nd) -->
-          <div class="profile-section-cause w-full">
-            <div class="flex items-center justify-between mb-2.5">
-              <h3 class="text-lg sm:text-xl font-bold text-[#08265C] font-heading">
-                Your Cause
-              </h3>
-              <button 
-                type="button" 
-                (click)="openChooseCause()"
-                class="text-xs sm:text-sm font-semibold text-[#087F6A] hover:text-[#066c5a] inline-flex items-center gap-1 cursor-pointer transition-colors"
-              >
-                <span>Change cause</span>
-                <i class="fa-solid fa-chevron-right text-[10px]"></i>
-              </button>
+            <!-- Mobile Phone String -->
+            <p class="lg:hidden text-xs sm:text-sm text-gray-500 truncate mt-0.5">
+              {{ user?.mobile || user?.phone || '+91 98XXXXXX32' }}
+            </p>
+            <!-- Desktop Phone Pill (Figma) -->
+            <div
+              class="hidden lg:inline-flex items-center px-3.5 py-1 bg-[#F8F9FA] border border-gray-200/80 rounded-full text-xs text-gray-600 font-medium mb-4">
+              {{ user?.mobile || user?.phone || '+91 98XXXXXX32' }}
             </div>
 
-            <div class="bg-white rounded-[20px] p-3.5 sm:p-4 border border-gray-100 shadow-2xs flex items-center justify-between gap-3.5">
-              <div class="flex items-center gap-3.5 min-w-0">
-                <div class="w-14 h-14 sm:w-16 sm:h-16 lg:w-[68px] lg:h-[68px] rounded-[14px] overflow-hidden shrink-0 bg-gray-100">
-                  <img 
-                    [src]="supportedCause?.image || 'assets/images/Kids card photo.jpg'" 
-                    [alt]="supportedCause?.title" 
-                    class="w-full h-full object-cover grayscale brightness-95" 
-                  />
-                </div>
-                <div class="min-w-0">
-                  <h4 class="text-sm sm:text-base font-bold text-[#08265C] font-heading leading-tight truncate">
-                    {{ supportedCause?.title || 'Kids Education' }}
-                  </h4>
-                  <p class="text-xs text-gray-500 truncate mt-0.5">
-                    {{ supportedCause?.foundation || 'The Earth Saviours Foundation' }}
-                  </p>
-                  <p class="lg:hidden text-xs text-gray-500 truncate mt-0.5">
-                    {{ supportedCause?.subtitle || 'Brighter minds for a brighter tomorrow' }}
-                  </p>
-                </div>
-              </div>
+            <!-- Mobile Edit Link -->
+            <button type="button" (click)="toggleEdit()"
+              class="lg:hidden text-xs sm:text-sm font-semibold text-[#087F6A] hover:text-[#066c5a] inline-flex items-center gap-1 mt-1 cursor-pointer transition-colors">
+              <span>Edit profile</span>
+              <i class="fa-solid fa-chevron-right text-[10px]"></i>
+            </button>
 
-              <!-- Green Checkmark Badge (Figma) -->
-              <div class="w-6 h-6 rounded-full bg-[#087F6A] text-white flex items-center justify-center text-xs shrink-0 shadow-2xs">
-                <i class="fa-solid fa-check font-black text-[10px]"></i>
-              </div>
-            </div>
+            <!-- Desktop Edit Profile Pill Button (Figma) -->
+            <button type="button" (click)="toggleEdit()"
+              class="hidden lg:inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gray-200 hover:border-gray-300 bg-white hover:bg-gray-50 text-xs font-semibold text-gray-700 transition-colors shadow-2xs cursor-pointer">
+              <i class="fa-solid fa-pen text-[10px] text-gray-500"></i>
+              <span>Edit Profile</span>
+              <i class="fa-solid fa-chevron-right text-[9px] text-gray-400"></i>
+            </button>
           </div>
-
-          <!-- 3. Sign Out Button (Mobile: 6th / Desktop: Left Col 3rd - Directly below Your Cause) -->
-          <button 
-            type="button" 
-            (click)="logout()"
-            class="profile-section-signout w-full bg-white hover:bg-gray-50 text-[#08265C] font-bold text-sm py-3.5 rounded-[16px] border border-gray-200 transition-colors shadow-2xs cursor-pointer mb-2 lg:mb-0"
-          >
-            Sign Out
-          </button>
-
         </div>
 
-        <!-- ── RIGHT COLUMN (Desktop: 7-8 Cols) ── -->
-        <div class="profile-col-right contents lg:flex lg:flex-col lg:col-span-7 xl:col-span-8 lg:gap-6">
-          
-          <!-- 1. Your Impact Card (Mobile: 3rd / Desktop: Right Col 1st) -->
-          <div class="profile-section-impact w-full bg-[#08265C] rounded-[24px] p-4 sm:p-5 text-white shadow-md">
-            <h3 class="text-lg sm:text-xl font-bold font-heading mb-0.5">
-              Your Impact
+        <!-- 2. Your Cause Section (Mobile: 2nd / Desktop: Left Col 2nd) -->
+        <div class="profile-section-cause w-full">
+          <div class="flex items-center justify-between mb-2.5">
+            <h3 class="text-lg sm:text-xl font-bold text-[#08265C] font-heading">
+              Your Cause
             </h3>
-            <p class="text-xs text-white/70 mb-4 lg:mb-5 font-normal">
-              Every purchase is helping create a better future.
-            </p>
-            <div class="border-t border-white/10 mb-3"></div>
-
-            <!-- 4 Stats in 2x2 on mobile / 4-cols on desktop (Figma) -->
-            <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 lg:gap-5">
-              <!-- Stat 1: Total donated -->
-              <div class="flex flex-col gap-3 bg-white/5  p-3  rounded-2xl">
-                <div class="w-10 h-10 rounded-full bg-white  flex items-center justify-center shrink-0 shadow-2xs">
-                 <svg class="w-5 h-5" fill="none" stroke="#087F6A" stroke-width="1.8" viewBox="0 0 24 24">
-      <path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z" />
-    </svg>
-                </div>
-                <div>
-                  <div class="text-base sm:text-lg lg:text-xl font-bold font-heading leading-tight">₹2,450</div>
-                  <div class="text-[11px] text-white/70 leading-snug">Total donated</div>
-                </div>
-              </div>
-
-              <!-- Stat 2: Lives impacted -->
-              <div class="flex flex-col gap-3 bg-white/5  p-3  rounded-2xl">
-                <div class="w-10 h-10 rounded-full bg-white flex items-center justify-center shrink-0 shadow-2xs">
-                  <svg class="w-5 h-5" fill="none" stroke="#087F6A" stroke-width="1.8" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2" />
-                    <circle cx="9" cy="7" r="4" />
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M22 21v-2a4 4 0 00-3-3.87" />
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M16 3.13a4 4 0 010 7.75" />
-                  </svg>
-                </div>
-                <div>
-                  <div class="text-base sm:text-lg lg:text-xl font-bold font-heading leading-tight">24</div>
-                  <div class="text-[11px] text-white/70 leading-snug">Lives impacted</div>
-                </div>
-              </div>
-
-              <!-- Stat 3: Total shopping -->
-              <div class="flex flex-col gap-3 bg-white/5  p-3  rounded-2xl">
-                <div class="w-10 h-10 rounded-full bg-white flex items-center justify-center shrink-0 shadow-2xs">
-                  <svg class="w-5 h-5" fill="none" stroke="#087F6A" stroke-width="1.8" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 2 3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z" />
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 6h18" />
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M16 10a4 4 0 01-8 0" />
-                  </svg>
-                </div>
-                <div>
-                  <div class="text-base sm:text-lg lg:text-xl font-bold font-heading leading-tight">₹1.22L</div>
-                  <div class="text-[11px] text-white/70 leading-snug">Total shopping</div>
-                </div>
-              </div>
-
-              <!-- Stat 4: Orders -->
-              <div class="flex flex-col gap-3 bg-white/5  p-3  rounded-2xl">
-                <div class="w-10 h-10 rounded-full bg-white flex items-center justify-center shrink-0 shadow-2xs">
-                  <svg class="w-5 h-5" fill="none" stroke="#087F6A" stroke-width="1.8" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M12.586 2.586A2 2 0 0011.172 2H4a2 2 0 00-2 2v7.172a2 2 0 00.586 1.414l8.704 8.704a2.426 2.426 0 003.42 0l6.58-6.58a2.426 2.426 0 000-3.42z" />
-                    <circle cx="7.5" cy="7.5" r="1" fill="#087F6A" />
-                  </svg>
-                </div>
-                <div>
-                  <div class="text-base sm:text-lg lg:text-xl font-bold font-heading leading-tight">18</div>
-                  <div class="text-[11px] text-white/70 leading-snug">Orders</div>
-                </div>
-              </div>
-            </div>
+            <button type="button" (click)="openChooseCause()"
+              class="text-xs sm:text-sm font-semibold text-[#087F6A] hover:text-[#066c5a] inline-flex items-center gap-1 cursor-pointer transition-colors">
+              <span>Change cause</span>
+              <i class="fa-solid fa-chevron-right text-[10px]"></i>
+            </button>
           </div>
 
-          <!-- 2. Where You Shop Section (Mobile: 4th / Desktop: Right Col 2nd) -->
-          <div class="profile-section-shop w-full">
-            <div class="flex items-center justify-between mb-3">
-              <h3 class="text-lg sm:text-xl font-bold text-[#08265C] font-heading">
-                Where You Shop
-              </h3>
-              <button 
-                type="button" 
-                (click)="toggleOrdersTable()"
-                class="text-xs sm:text-sm font-semibold text-[#087F6A] hover:text-[#066c5a] inline-flex items-center gap-1.5 transition-colors cursor-pointer bg-transparent border-none p-0"
-              >
-                <span>View all orders</span>
-                <i class="fa-solid fa-chevron-right text-[10px]"></i>
-              </button>
-            </div>
-
-            <div class="bg-white rounded-[22px] border border-gray-100 shadow-2xs overflow-hidden divide-y divide-gray-100">
-              @for (store of stores; track store.name) {
-                <div 
-                  (click)="toggleOrdersTable(store.name)"
-                  class="p-4 sm:p-4.5 flex items-center justify-between hover:bg-gray-50/70 transition-colors cursor-pointer"
-                  title="Click to view {{ store.name }} orders"
-                >
-                  <div class="flex items-center gap-4">
-                    <div class="w-14 h-8 sm:w-16 sm:h-9 flex items-center justify-center shrink-0 p-1 bg-gray-50/50 rounded-lg border border-gray-100/60">
-                      <img [src]="store.logo" [alt]="store.name" class="max-h-full max-w-full object-contain" />
-                    </div>
-                    <div>
-                      <h4 class="text-sm sm:text-base font-bold text-[#08265C] font-heading leading-tight">{{ store.name }}</h4>
-                      <p class="text-xs text-gray-500 mt-0.5 leading-snug">{{ store.orders }}</p>
-                    </div>
-                  </div>
-                  <div class="flex items-center gap-3">
-                    <span class="text-sm sm:text-base font-bold text-[#08265C] font-heading">{{ store.amount }}</span>
-                    <i class="fa-solid fa-chevron-right text-[11px] text-gray-400"></i>
-                  </div>
-                </div>
-              }
-            </div>
-          </div>
-
-          <!-- 3. Your Giving Section (Mobile: 5th / Desktop: Right Col 3rd - Directly below Where You Shop) -->
-          <div class="profile-section-giving w-full bg-[#E8F5F1] rounded-[24px] p-5 sm:p-6 text-left border border-[#CDEAE1]/60 shadow-2xs">
-            <h3 class="text-base sm:text-lg font-bold text-[#08265C] font-heading mb-3">
-              Your Giving
-            </h3>
-
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-2">
-              <div>
-                <div class="text-2xl sm:text-3xl font-extrabold text-[#08265C] font-heading leading-none mb-1">
-                  ₹2,450
-                </div>
-                <p class="text-xs text-gray-500 font-normal">donated so far</p>
+          <div
+            class="bg-white rounded-[20px] p-3.5 sm:p-4 border border-gray-100 shadow-2xs flex items-center justify-between gap-3.5">
+            <div class="flex items-center gap-3.5 min-w-0">
+              <div
+                class="w-14 h-14 sm:w-16 sm:h-16 lg:w-[68px] lg:h-[68px] rounded-[14px] overflow-hidden shrink-0 bg-gray-100">
+                <img [src]="supportedCause?.image || 'assets/images/Smiling_Classroom.png'"
+                  [alt]="supportedCause?.title" class="w-full h-full object-cover" />
               </div>
-
-              <div class="flex flex-col items-start sm:items-end">
-                <p class="text-[10px] font-bold uppercase tracking-wider text-gray-400 mb-1 font-heading">
-                  SUPPORTING
+              <div class="min-w-0">
+                <h4 class="text-sm sm:text-base font-bold text-[#08265C] font-heading leading-tight truncate">
+                  {{ supportedCause?.title || 'Kids Education' }}
+                </h4>
+                <p class="text-xs text-gray-500 truncate mt-0.5">
+                  {{ supportedCause?.foundation || 'The Earth Saviours Foundation' }}
                 </p>
-                <!-- Pill -->
-                <div class="inline-flex items-center gap-2 bg-white rounded-full py-1 px-3 shadow-2xs border border-gray-100">
-                  <img 
-                    [src]="supportedCause?.image || 'assets/images/Kids card photo.jpg'" 
-                    [alt]="supportedCause?.title" 
-                    class="w-5 h-5 rounded-full object-cover shrink-0" 
-                  />
-                  <span class="text-xs font-semibold text-[#08265C] font-heading">
-                    {{ supportedCause?.title || 'Kids Education' }}
-                  </span>
-                </div>
+                <p class="lg:hidden text-xs text-gray-500 truncate mt-0.5">
+                  {{ supportedCause?.subtitle || 'Brighter minds for a brighter tomorrow' }}
+                </p>
               </div>
             </div>
 
-            <!-- Progress Bar -->
-            <div class="w-full bg-white rounded-full h-2 overflow-hidden my-2.5 border border-gray-100">
-              <div class="bg-[#087F6A] h-full rounded-full" style="width: 62%;"></div>
+            <!-- Green Checkmark Badge (Figma) -->
+            <div
+              class="w-6 h-6 rounded-full bg-[#087F6A] text-white flex items-center justify-center text-xs shrink-0 shadow-2xs">
+              <i class="fa-solid fa-check font-black text-[10px]"></i>
             </div>
-            <div class="text-[11px] text-gray-500 font-medium text-left mb-3">
-              62% to next milestone
+          </div>
+        </div>
+
+        <!-- 3. Sign Out Button (Mobile: 6th / Desktop: Left Col 3rd - Directly below Your Cause) -->
+        <button type="button" (click)="logout()"
+          class="profile-section-signout w-full bg-white hover:bg-gray-50 text-[#08265C] font-bold text-sm py-3.5 rounded-[16px] border border-gray-200 transition-colors shadow-2xs cursor-pointer mb-2 lg:mb-0">
+          Sign Out
+        </button>
+
+      </div>
+
+      <!-- ── RIGHT COLUMN (Desktop: 7-8 Cols) ── -->
+      <div class="profile-col-right contents lg:flex lg:flex-col lg:col-span-7 xl:col-span-8 lg:gap-6">
+
+        <!-- 1. Your Impact Card (Mobile: 3rd / Desktop: Right Col 1st) -->
+        <div class="profile-section-impact w-full bg-[#08265C] rounded-[24px] p-4 sm:p-5 text-white shadow-md">
+          <h3 class="text-lg sm:text-xl font-bold font-heading mb-0.5">
+            Your Impact
+          </h3>
+          <p class="text-xs text-white/70 mb-4 lg:mb-5 font-normal">
+            Every purchase is helping create a better future.
+          </p>
+          <div class="border-t border-white/10 mb-3"></div>
+
+          <!-- 4 Stats in 2x2 on mobile / 4-cols on desktop (Figma) -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 lg:gap-5">
+            <!-- Stat 1: Total donated -->
+            <div class="flex flex-col gap-3 bg-white/5  p-3  rounded-2xl">
+              <div class="w-10 h-10 rounded-full bg-white  flex items-center justify-center shrink-0 shadow-2xs">
+                <svg class="w-5 h-5" fill="none" stroke="#087F6A" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round"
+                    d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z" />
+                </svg>
+              </div>
+              <div>
+                <div class="text-base sm:text-lg lg:text-xl font-bold font-heading leading-tight">₹2,450</div>
+                <div class="text-[11px] text-white/70 leading-snug">Total donated</div>
+              </div>
             </div>
 
-            <!-- Footer Note -->
-            <div class="flex items-center gap-2 text-xs text-[#08265C] font-medium pt-2 border-t border-[#087F6A]/10">
-              <i class="fa-solid fa-seedling text-[#087F6A] text-sm shrink-0"></i>
-              <span>Thanks to your purchases, 24 lives have been positively impacted.</span>
+            <!-- Stat 2: Lives impacted -->
+            <div class="flex flex-col gap-3 bg-white/5  p-3  rounded-2xl">
+              <div class="w-10 h-10 rounded-full bg-white flex items-center justify-center shrink-0 shadow-2xs">
+                <svg class="w-5 h-5" fill="none" stroke="#087F6A" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2" />
+                  <circle cx="9" cy="7" r="4" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M22 21v-2a4 4 0 00-3-3.87" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M16 3.13a4 4 0 010 7.75" />
+                </svg>
+              </div>
+              <div>
+                <div class="text-base sm:text-lg lg:text-xl font-bold font-heading leading-tight">24</div>
+                <div class="text-[11px] text-white/70 leading-snug">Lives impacted</div>
+              </div>
+            </div>
+
+            <!-- Stat 3: Total shopping -->
+            <div class="flex flex-col gap-3 bg-white/5  p-3  rounded-2xl">
+              <div class="w-10 h-10 rounded-full bg-white flex items-center justify-center shrink-0 shadow-2xs">
+                <svg class="w-5 h-5" fill="none" stroke="#087F6A" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round"
+                    d="M6 2 3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 6h18" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M16 10a4 4 0 01-8 0" />
+                </svg>
+              </div>
+              <div>
+                <div class="text-base sm:text-lg lg:text-xl font-bold font-heading leading-tight">₹1.22L</div>
+                <div class="text-[11px] text-white/70 leading-snug">Total shopping</div>
+              </div>
+            </div>
+
+            <!-- Stat 4: Orders -->
+            <div class="flex flex-col gap-3 bg-white/5  p-3  rounded-2xl">
+              <div class="w-10 h-10 rounded-full bg-white flex items-center justify-center shrink-0 shadow-2xs">
+                <svg class="w-5 h-5" fill="none" stroke="#087F6A" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round"
+                    d="M12.586 2.586A2 2 0 0011.172 2H4a2 2 0 00-2 2v7.172a2 2 0 00.586 1.414l8.704 8.704a2.426 2.426 0 003.42 0l6.58-6.58a2.426 2.426 0 000-3.42z" />
+                  <circle cx="7.5" cy="7.5" r="1" fill="#087F6A" />
+                </svg>
+              </div>
+              <div>
+                <div class="text-base sm:text-lg lg:text-xl font-bold font-heading leading-tight">18</div>
+                <div class="text-[11px] text-white/70 leading-snug">Orders</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. Where You Shop Section (Mobile: 4th / Desktop: Right Col 2nd) -->
+        <div class="profile-section-shop w-full">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="text-lg sm:text-xl font-bold text-[#08265C] font-heading">
+              Where You Shop
+            </h3>
+            <button type="button" (click)="toggleOrdersTable()"
+              class="text-xs sm:text-sm font-semibold text-[#087F6A] hover:text-[#066c5a] inline-flex items-center gap-1.5 transition-colors cursor-pointer bg-transparent border-none p-0">
+              <span>View all orders</span>
+              <i class="fa-solid fa-chevron-right text-[10px]"></i>
+            </button>
+          </div>
+
+          <div
+            class="bg-white rounded-[22px] border border-gray-100 shadow-2xs overflow-hidden divide-y divide-gray-100">
+            @for (store of stores; track store.name) {
+            <div (click)="toggleOrdersTable(store.name)"
+              class="p-4 sm:p-4.5 flex items-center justify-between hover:bg-gray-50/70 transition-colors cursor-pointer"
+              title="Click to view {{ store.name }} orders">
+              <div class="flex items-center gap-4">
+                <div
+                  class="w-14 h-8 sm:w-16 sm:h-9 flex items-center justify-center shrink-0 p-1 bg-gray-50/50 rounded-lg border border-gray-100/60">
+                  <img [src]="store.logo" [alt]="store.name" class="max-h-full max-w-full object-contain" />
+                </div>
+                <div>
+                  <h4 class="text-sm sm:text-base font-bold text-[#08265C] font-heading leading-tight">{{ store.name }}
+                  </h4>
+                  <p class="text-xs text-gray-500 mt-0.5 leading-snug">{{ store.orders }}</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-3">
+                <span class="text-sm sm:text-base font-bold text-[#08265C] font-heading">{{ store.amount }}</span>
+                <i class="fa-solid fa-chevron-right text-[11px] text-gray-400"></i>
+              </div>
+            </div>
+            }
+          </div>
+        </div>
+
+        <!-- 3. Your Giving Section (Mobile: 5th / Desktop: Right Col 3rd - Directly below Where You Shop) -->
+        <div
+          class="profile-section-giving w-full bg-[#E8F5F1] rounded-[24px] p-5 sm:p-6 text-left border border-[#CDEAE1]/60 shadow-2xs">
+          <h3 class="text-base sm:text-lg font-bold text-[#08265C] font-heading mb-3">
+            Your Giving
+          </h3>
+
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-2">
+            <div>
+              <div class="text-2xl sm:text-3xl font-extrabold text-[#08265C] font-heading leading-none mb-1">
+                ₹2,450
+              </div>
+              <p class="text-xs text-gray-500 font-normal">donated so far</p>
+            </div>
+
+            <div class="flex flex-col items-start sm:items-end">
+              <p class="text-[10px] font-bold uppercase tracking-wider text-gray-400 mb-1 font-heading">
+                SUPPORTING
+              </p>
+              <!-- Pill -->
+              <div
+                class="inline-flex items-center gap-2 bg-white rounded-full py-1 px-3 shadow-2xs border border-gray-100">
+                <img [src]="supportedCause?.image || 'assets/images/Smiling_Classroom.png'"
+                  [alt]="supportedCause?.title" class="w-5 h-5 rounded-full object-cover shrink-0" />
+                <span class="text-xs font-semibold text-[#08265C] font-heading">
+                  {{ supportedCause?.title || 'Kids Education' }}
+                </span>
+              </div>
             </div>
           </div>
 
+          <!-- Progress Bar -->
+          <div class="w-full bg-white rounded-full h-2 overflow-hidden my-2.5 border border-gray-100">
+            <div class="bg-[#087F6A] h-full rounded-full" style="width: 62%;"></div>
+          </div>
+          <div class="text-[11px] text-gray-500 font-medium text-left mb-3">
+            62% to next milestone
+          </div>
+
+          <!-- Footer Note -->
+          <div class="flex items-center gap-2 text-xs text-[#08265C] font-medium pt-2 border-t border-[#087F6A]/10">
+            <i class="fa-solid fa-seedling text-[#087F6A] text-sm shrink-0"></i>
+            <span>Thanks to your purchases, 24 lives have been positively impacted.</span>
+          </div>
         </div>
 
       </div>
 
+    </div>
 
-      <!-- ═══════════════════════════════════════════════════════════════ -->
-      <!-- ORDERS & TRANSACTIONS TABLE SECTION                             -->
-      <!-- ═══════════════════════════════════════════════════════════════ -->
-      @if (showOrdersTable) {
-        <div id="orders-table-section" class="mt-10 sm:mt-12 pt-8 border-t border-gray-200/80 animate-in fade-in slide-in-from-bottom duration-300">
-          
-          <!-- Table Header -->
-          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-5">
-            <div>
-              <div class="flex items-center gap-2.5 mb-1">
-                <h3 class="text-xl sm:text-2xl font-bold text-[#08265C] font-heading">
-                  Order & Transaction History
-                </h3>
-                <span class="bg-emerald-50 text-[#087F6A] text-xs font-bold px-2.5 py-0.5 rounded-full border border-emerald-100">
-                  {{ filteredOrders.length }} Orders
-                </span>
-              </div>
-              <p class="text-xs sm:text-sm text-gray-500">
-                Track all your purchases and the donations contributed to causes.
-              </p>
-            </div>
 
-            <!-- Filters & Search -->
-            <div class="flex flex-wrap items-center gap-3">
-              <!-- Search Box -->
-              <div class="relative min-w-[200px] sm:min-w-[240px]">
-                <i class="fa-solid fa-magnifying-glass text-gray-400 text-xs absolute left-3 top-1/2 -translate-y-1/2"></i>
-                <input 
-                  type="text" 
-                  [(ngModel)]="searchOrderQuery" 
-                  placeholder="Search store, item, or ID..."
-                  class="w-full pl-8 pr-7 py-2 bg-white border border-gray-200 rounded-full text-xs text-[#08265C] focus:border-[#087F6A] focus:outline-none transition-colors shadow-2xs"
-                />
-                @if (searchOrderQuery) {
-                  <button 
-                    type="button" 
-                    (click)="clearOrderFilters()"
-                    class="absolute right-2.5 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 text-xs cursor-pointer"
-                  >
-                    <i class="fa-solid fa-xmark"></i>
-                  </button>
-                }
-              </div>
+    <!-- ═══════════════════════════════════════════════════════════════ -->
+    <!-- ORDERS & TRANSACTIONS TABLE SECTION                             -->
+    <!-- ═══════════════════════════════════════════════════════════════ -->
+    @if (showOrdersTable) {
+    <div id="orders-table-section"
+      class="mt-10 sm:mt-12 pt-8 border-t border-gray-200/80 animate-in fade-in slide-in-from-bottom duration-300">
 
-              <!-- Status Filters -->
-              <div class="inline-flex bg-gray-100/80 p-1 rounded-full text-xs font-medium">
-                <button 
-                  type="button" 
-                  (click)="setOrderStatus('All')"
-                  class="px-3 py-1 rounded-full transition-all cursor-pointer"
-                  [ngClass]="orderStatusFilter === 'All' ? 'bg-white text-[#08265C] shadow-2xs font-bold' : 'text-gray-500 hover:text-gray-800'"
-                >
-                  All
-                </button>
-                <button 
-                  type="button" 
-                  (click)="setOrderStatus('Completed')"
-                  class="px-3 py-1 rounded-full transition-all cursor-pointer"
-                  [ngClass]="orderStatusFilter === 'Completed' ? 'bg-white text-[#087F6A] shadow-2xs font-bold' : 'text-gray-500 hover:text-gray-800'"
-                >
-                  Completed
-                </button>
-                <button 
-                  type="button" 
-                  (click)="setOrderStatus('Pending')"
-                  class="px-3 py-1 rounded-full transition-all cursor-pointer"
-                  [ngClass]="orderStatusFilter === 'Pending' ? 'bg-white text-amber-700 shadow-2xs font-bold' : 'text-gray-500 hover:text-gray-800'"
-                >
-                  Pending
-                </button>
-                <button 
-                  type="button" 
-                  (click)="setOrderStatus('Cancelled')"
-                  class="px-3 py-1 rounded-full transition-all cursor-pointer"
-                  [ngClass]="orderStatusFilter === 'Cancelled' ? 'bg-white text-red-600 shadow-2xs font-bold' : 'text-gray-500 hover:text-gray-800'"
-                >
-                  Cancelled
-                </button>
-              </div>
-            </div>
+      <!-- Table Header -->
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-5">
+        <div>
+          <div class="flex items-center gap-2.5 mb-1">
+            <h3 class="text-xl sm:text-2xl font-bold text-[#08265C] font-heading">
+              Order & Transaction History
+            </h3>
+            <span
+              class="bg-emerald-50 text-[#087F6A] text-xs font-bold px-2.5 py-0.5 rounded-full border border-emerald-100">
+              {{ filteredOrders.length }} Orders
+            </span>
           </div>
+          <p class="text-xs sm:text-sm text-gray-500">
+            Track all your purchases and the donations contributed to causes.
+          </p>
+        </div>
 
-          <!-- Table Card -->
-          <div class="bg-white rounded-[22px] border border-gray-100 shadow-2xs overflow-hidden">
-            <div class="overflow-x-auto">
-              <table class="w-full text-left border-collapse min-w-[760px]">
-                <thead>
-                  <tr class="bg-gray-50/80 border-b border-gray-100">
-                    <th class="px-5 py-3.5 text-[11px] font-bold text-gray-500 uppercase tracking-wider font-heading">Order ID</th>
-                    <th class="px-5 py-3.5 text-[11px] font-bold text-gray-500 uppercase tracking-wider font-heading">Store</th>
-                    <th class="px-5 py-3.5 text-[11px] font-bold text-gray-500 uppercase tracking-wider font-heading">Date</th>
-                    <th class="px-5 py-3.5 text-[11px] font-bold text-gray-500 uppercase tracking-wider font-heading">Item Purchased</th>
-                    <th class="px-5 py-3.5 text-[11px] font-bold text-gray-500 uppercase tracking-wider font-heading">Order Total</th>
-                    <th class="px-5 py-3.5 text-[11px] font-bold text-[#087F6A] uppercase tracking-wider font-heading bg-emerald-50/30">Donation (2%)</th>
-                    <th class="px-5 py-3.5 text-[11px] font-bold text-gray-500 uppercase tracking-wider font-heading text-right">Status</th>
-                  </tr>
-                </thead>
-                <tbody class="divide-y divide-gray-100 text-sm">
-                  @for (trx of paginatedOrders; track trx.id) {
-                    <tr class="hover:bg-gray-50/60 transition-colors">
-                      <!-- Order ID -->
-                      <td class="px-5 py-4 font-mono font-bold text-[#08265C] text-xs">
-                        {{ trx.id }}
-                      </td>
-
-                      <!-- Store with Logo -->
-                      <td class="px-5 py-4">
-                        <div class="flex items-center gap-2.5">
-                          <div class="w-8 h-5 flex items-center justify-center p-0.5 bg-gray-50 rounded border border-gray-100">
-                            <img [src]="trx.storeLogo" [alt]="trx.store" class="max-h-full max-w-full object-contain" />
-                          </div>
-                          <span class="font-semibold text-[#08265C] text-xs">{{ trx.store }}</span>
-                        </div>
-                      </td>
-
-                      <!-- Date -->
-                      <td class="px-5 py-4 text-xs text-gray-500 whitespace-nowrap">
-                        {{ trx.date }}
-                      </td>
-
-                      <!-- Item Purchased -->
-                      <td class="px-5 py-4">
-                        <p class="font-medium text-[#08265C] text-xs leading-snug">{{ trx.productName }}</p>
-                      </td>
-
-                      <!-- Order Total -->
-                      <td class="px-5 py-4 font-bold text-[#08265C] text-xs whitespace-nowrap">
-                        ₹{{ trx.totalAmount }}
-                      </td>
-
-                      <!-- Donated Amount & Cause -->
-                      <td class="px-5 py-4 bg-emerald-50/20 whitespace-nowrap">
-                        <span class="font-extrabold text-[#087F6A] text-xs">₹{{ trx.donatedAmount }}</span>
-                        <span class="block text-[10px] text-gray-500 font-medium mt-0.5">
-                          <i class="fa-solid fa-heart text-rose-500 text-[9px] mr-1"></i>{{ trx.cause }}
-                        </span>
-                      </td>
-
-                      <!-- Status -->
-                      <td class="px-5 py-4 text-right whitespace-nowrap">
-                        @if (trx.status === 'Completed') {
-                          <span class="inline-flex items-center gap-1 bg-emerald-50 text-[#087F6A] text-[11px] font-semibold px-2.5 py-0.5 rounded-full border border-emerald-100">
-                            <i class="fa-solid fa-circle-check text-[10px]"></i> Completed
-                          </span>
-                        } @else if (trx.status === 'Pending') {
-                          <span class="inline-flex items-center gap-1 bg-amber-50 text-amber-700 text-[11px] font-semibold px-2.5 py-0.5 rounded-full border border-amber-100">
-                            <i class="fa-solid fa-clock text-[10px]"></i> Pending
-                          </span>
-                        } @else {
-                          <span class="inline-flex items-center gap-1 bg-red-50 text-red-600 text-[11px] font-semibold px-2.5 py-0.5 rounded-full border border-red-100">
-                            <i class="fa-solid fa-circle-xmark text-[10px]"></i> Cancelled
-                          </span>
-                        }
-                      </td>
-                    </tr>
-                  }
-                </tbody>
-              </table>
-
-              <!-- Empty State -->
-              @if (filteredOrders.length === 0) {
-                <div class="py-12 px-4 text-center">
-                  <div class="w-12 h-12 rounded-full bg-gray-100 text-gray-400 flex items-center justify-center mx-auto mb-3 text-lg">
-                    <i class="fa-solid fa-receipt"></i>
-                  </div>
-                  <h4 class="text-sm font-bold text-[#08265C] mb-1">No orders found</h4>
-                  <p class="text-xs text-gray-500">Try adjusting your search query or status filter.</p>
-                </div>
-              }
-            </div>
-
-            <!-- Pagination Footer -->
-            @if (filteredOrders.length > orderPageSize) {
-              <div class="px-5 py-3.5 bg-gray-50/60 border-t border-gray-100 flex items-center justify-between text-xs text-gray-500">
-                <span>
-                  Showing <strong class="text-[#08265C]">{{ (orderPage - 1) * orderPageSize + 1 }}</strong> to 
-                  <strong class="text-[#08265C]">{{ Math.min(orderPage * orderPageSize, filteredOrders.length) }}</strong> of 
-                  <strong class="text-[#08265C]">{{ filteredOrders.length }}</strong> orders
-                </span>
-
-                <div class="flex items-center gap-2">
-                  <button 
-                    type="button" 
-                    (click)="prevOrderPage()"
-                    [disabled]="orderPage === 1"
-                    class="px-3 py-1 rounded-lg border border-gray-200 bg-white font-medium hover:bg-gray-50 disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer"
-                  >
-                    Previous
-                  </button>
-                  <span class="font-bold text-[#08265C] px-2">Page {{ orderPage }} of {{ totalOrderPages }}</span>
-                  <button 
-                    type="button" 
-                    (click)="nextOrderPage()"
-                    [disabled]="orderPage === totalOrderPages"
-                    class="px-3 py-1 rounded-lg border border-gray-200 bg-white font-medium hover:bg-gray-50 disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer"
-                  >
-                    Next
-                  </button>
-                </div>
-              </div>
+        <!-- Filters & Search -->
+        <div class="flex flex-wrap items-center gap-3">
+          <!-- Search Box -->
+          <div class="relative min-w-[200px] sm:min-w-[240px]">
+            <i class="fa-solid fa-magnifying-glass text-gray-400 text-xs absolute left-3 top-1/2 -translate-y-1/2"></i>
+            <input type="text" [(ngModel)]="searchOrderQuery" placeholder="Search store, item, or ID..."
+              class="w-full pl-8 pr-7 py-2 bg-white border border-gray-200 rounded-full text-xs text-[#08265C] focus:border-[#087F6A] focus:outline-none transition-colors shadow-2xs" />
+            @if (searchOrderQuery) {
+            <button type="button" (click)="clearOrderFilters()"
+              class="absolute right-2.5 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 text-xs cursor-pointer">
+              <i class="fa-solid fa-xmark"></i>
+            </button>
             }
           </div>
 
+          <!-- Status Filters -->
+          <div class="inline-flex bg-gray-100/80 p-1 rounded-full text-xs font-medium">
+            <button type="button" (click)="setOrderStatus('All')"
+              class="px-3 py-1 rounded-full transition-all cursor-pointer"
+              [ngClass]="orderStatusFilter === 'All' ? 'bg-white text-[#08265C] shadow-2xs font-bold' : 'text-gray-500 hover:text-gray-800'">
+              All
+            </button>
+            <button type="button" (click)="setOrderStatus('Completed')"
+              class="px-3 py-1 rounded-full transition-all cursor-pointer"
+              [ngClass]="orderStatusFilter === 'Completed' ? 'bg-white text-[#087F6A] shadow-2xs font-bold' : 'text-gray-500 hover:text-gray-800'">
+              Completed
+            </button>
+            <button type="button" (click)="setOrderStatus('Pending')"
+              class="px-3 py-1 rounded-full transition-all cursor-pointer"
+              [ngClass]="orderStatusFilter === 'Pending' ? 'bg-white text-amber-700 shadow-2xs font-bold' : 'text-gray-500 hover:text-gray-800'">
+              Pending
+            </button>
+            <button type="button" (click)="setOrderStatus('Cancelled')"
+              class="px-3 py-1 rounded-full transition-all cursor-pointer"
+              [ngClass]="orderStatusFilter === 'Cancelled' ? 'bg-white text-red-600 shadow-2xs font-bold' : 'text-gray-500 hover:text-gray-800'">
+              Cancelled
+            </button>
+          </div>
         </div>
-      }
+      </div>
 
-    </main>
+      <!-- Table Card -->
+      <div class="bg-white rounded-[22px] border border-gray-100 shadow-2xs overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse min-w-[760px]">
+            <thead>
+              <tr class="bg-gray-50/80 border-b border-gray-100">
+                <th class="px-5 py-3.5 text-[11px] font-bold text-gray-500 uppercase tracking-wider font-heading">Order
+                  ID</th>
+                <th class="px-5 py-3.5 text-[11px] font-bold text-gray-500 uppercase tracking-wider font-heading">Store
+                </th>
+                <th class="px-5 py-3.5 text-[11px] font-bold text-gray-500 uppercase tracking-wider font-heading">Date
+                </th>
+                <th class="px-5 py-3.5 text-[11px] font-bold text-gray-500 uppercase tracking-wider font-heading">Item
+                  Purchased</th>
+                <th class="px-5 py-3.5 text-[11px] font-bold text-gray-500 uppercase tracking-wider font-heading">Order
+                  Total</th>
+                <th
+                  class="px-5 py-3.5 text-[11px] font-bold text-[#087F6A] uppercase tracking-wider font-heading bg-emerald-50/30">
+                  Donation (2%)</th>
+                <th
+                  class="px-5 py-3.5 text-[11px] font-bold text-gray-500 uppercase tracking-wider font-heading text-right">
+                  Status</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-gray-100 text-sm">
+              @for (trx of paginatedOrders; track trx.id) {
+              <tr class="hover:bg-gray-50/60 transition-colors">
+                <!-- Order ID -->
+                <td class="px-5 py-4 font-mono font-bold text-[#08265C] text-xs">
+                  {{ trx.id }}
+                </td>
+
+                <!-- Store with Logo -->
+                <td class="px-5 py-4">
+                  <div class="flex items-center gap-2.5">
+                    <div
+                      class="w-8 h-5 flex items-center justify-center p-0.5 bg-gray-50 rounded border border-gray-100">
+                      <img [src]="trx.storeLogo" [alt]="trx.store" class="max-h-full max-w-full object-contain" />
+                    </div>
+                    <span class="font-semibold text-[#08265C] text-xs">{{ trx.store }}</span>
+                  </div>
+                </td>
+
+                <!-- Date -->
+                <td class="px-5 py-4 text-xs text-gray-500 whitespace-nowrap">
+                  {{ trx.date }}
+                </td>
+
+                <!-- Item Purchased -->
+                <td class="px-5 py-4">
+                  <p class="font-medium text-[#08265C] text-xs leading-snug">{{ trx.productName }}</p>
+                </td>
+
+                <!-- Order Total -->
+                <td class="px-5 py-4 font-bold text-[#08265C] text-xs whitespace-nowrap">
+                  ₹{{ trx.totalAmount }}
+                </td>
+
+                <!-- Donated Amount & Cause -->
+                <td class="px-5 py-4 bg-emerald-50/20 whitespace-nowrap">
+                  <span class="font-extrabold text-[#087F6A] text-xs">₹{{ trx.donatedAmount }}</span>
+                  <span class="block text-[10px] text-gray-500 font-medium mt-0.5">
+                    <i class="fa-solid fa-heart text-rose-500 text-[9px] mr-1"></i>{{ trx.cause }}
+                  </span>
+                </td>
+
+                <!-- Status -->
+                <td class="px-5 py-4 text-right whitespace-nowrap">
+                  @if (trx.status === 'Completed') {
+                  <span
+                    class="inline-flex items-center gap-1 bg-emerald-50 text-[#087F6A] text-[11px] font-semibold px-2.5 py-0.5 rounded-full border border-emerald-100">
+                    <i class="fa-solid fa-circle-check text-[10px]"></i> Completed
+                  </span>
+                  } @else if (trx.status === 'Pending') {
+                  <span
+                    class="inline-flex items-center gap-1 bg-amber-50 text-amber-700 text-[11px] font-semibold px-2.5 py-0.5 rounded-full border border-amber-100">
+                    <i class="fa-solid fa-clock text-[10px]"></i> Pending
+                  </span>
+                  } @else {
+                  <span
+                    class="inline-flex items-center gap-1 bg-red-50 text-red-600 text-[11px] font-semibold px-2.5 py-0.5 rounded-full border border-red-100">
+                    <i class="fa-solid fa-circle-xmark text-[10px]"></i> Cancelled
+                  </span>
+                  }
+                </td>
+              </tr>
+              }
+            </tbody>
+          </table>
+
+          <!-- Empty State -->
+          @if (filteredOrders.length === 0) {
+          <div class="py-12 px-4 text-center">
+            <div
+              class="w-12 h-12 rounded-full bg-gray-100 text-gray-400 flex items-center justify-center mx-auto mb-3 text-lg">
+              <i class="fa-solid fa-receipt"></i>
+            </div>
+            <h4 class="text-sm font-bold text-[#08265C] mb-1">No orders found</h4>
+            <p class="text-xs text-gray-500">Try adjusting your search query or status filter.</p>
+          </div>
+          }
+        </div>
+
+        <!-- Pagination Footer -->
+        @if (filteredOrders.length > orderPageSize) {
+        <div
+          class="px-5 py-3.5 bg-gray-50/60 border-t border-gray-100 flex items-center justify-between text-xs text-gray-500">
+          <span>
+            Showing <strong class="text-[#08265C]">{{ (orderPage - 1) * orderPageSize + 1 }}</strong> to
+            <strong class="text-[#08265C]">{{ Math.min(orderPage * orderPageSize, filteredOrders.length) }}</strong> of
+            <strong class="text-[#08265C]">{{ filteredOrders.length }}</strong> orders
+          </span>
+
+          <div class="flex items-center gap-2">
+            <button type="button" (click)="prevOrderPage()" [disabled]="orderPage === 1"
+              class="px-3 py-1 rounded-lg border border-gray-200 bg-white font-medium hover:bg-gray-50 disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer">
+              Previous
+            </button>
+            <span class="font-bold text-[#08265C] px-2">Page {{ orderPage }} of {{ totalOrderPages }}</span>
+            <button type="button" (click)="nextOrderPage()" [disabled]="orderPage === totalOrderPages"
+              class="px-3 py-1 rounded-lg border border-gray-200 bg-white font-medium hover:bg-gray-50 disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer">
+              Next
+            </button>
+          </div>
+        </div>
+        }
+      </div>
+
+    </div>
+    }
+
+  </main>
   }
 
   <!-- ═══════════════════════════════════════════════════════════════ -->
   <!-- VIEW 2: EDIT PROFILE                                           -->
   <!-- ═══════════════════════════════════════════════════════════════ -->
   @if (isEditing) {
-    <main class="flex-1 w-full max-w-xl mx-auto px-4 sm:px-6 py-4 sm:py-8 font-sans">
-      
-      <!-- Back Button -->
-      <button 
-        type="button" 
-        (click)="toggleEdit()"
-        class="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-[#08265C] hover:text-[#087F6A] transition-colors cursor-pointer mb-2.5 -ml-1 self-start"
-      >
-        <i class="fa-solid fa-arrow-left text-xs"></i>
-        <span>My Profile</span>
-      </button>
+  <main class="flex-1 w-full max-w-xl mx-auto px-4 sm:px-6 py-4 sm:py-8 font-sans">
 
-      <!-- Title & Subtitle -->
-      <h1 class="text-2xl sm:text-3xl font-extrabold text-[#08265C] font-heading mb-1.5 leading-tight">
-        Edit profile
-      </h1>
-      <p class="text-xs sm:text-sm text-gray-500 mb-5 sm:mb-6 leading-relaxed">
-        Update your details. A new email or mobile number needs a quick code check.
-      </p>
+    <!-- Back Button -->
+    <button type="button" (click)="toggleEdit()"
+      class="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-[#08265C] hover:text-[#087F6A] transition-colors cursor-pointer mb-2.5 -ml-1 self-start">
+      <i class="fa-solid fa-arrow-left text-xs"></i>
+      <span>My Profile</span>
+    </button>
 
-      <!-- Profile Photo Card -->
-      <div class="bg-[#FAF7F2] rounded-[20px] p-4 sm:p-5 flex items-center gap-4 border border-[#F2EDE4]/80 shadow-2xs mb-5 sm:mb-6">
-        <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-full overflow-hidden shrink-0 border-2 border-white shadow-xs bg-gray-200">
-          <img 
-            [src]="avatarPreview || user?.avatar_url || 'assets/images/umeed_singh.jpg'" 
-            alt="Profile Photo" 
-            class="w-full h-full object-cover" 
-          />
-        </div>
-        <div class="flex-1 min-w-0">
-          <h4 class="text-sm sm:text-base font-bold text-[#08265C] font-heading leading-tight">
-            Profile photo
-          </h4>
-          <button 
-            type="button" 
-            (click)="fileInput.click()"
-            class="text-xs sm:text-sm font-semibold text-[#087F6A] hover:text-[#066c5a] inline-flex items-center gap-1.5 cursor-pointer mt-1.5 transition-colors"
-          >
-            <i class="fa-regular fa-image text-xs"></i>
-            <span>Change photo</span>
-          </button>
-          <input #fileInput type="file" (change)="onAvatarSelected($event)" accept="image/*" class="hidden" />
-        </div>
+    <!-- Title & Subtitle -->
+    <h1 class="text-2xl sm:text-3xl font-extrabold text-[#08265C] font-heading mb-1.5 leading-tight">
+      Edit profile
+    </h1>
+    <p class="text-xs sm:text-sm text-gray-500 mb-5 sm:mb-6 leading-relaxed">
+      Update your details. A new email or mobile number needs a quick code check.
+    </p>
+
+    <!-- Profile Photo Card -->
+    <div
+      class="bg-[#FAF7F2] rounded-[20px] p-4 sm:p-5 flex items-center gap-4 border border-[#F2EDE4]/80 shadow-2xs mb-5 sm:mb-6">
+      <div
+        class="w-16 h-16 sm:w-20 sm:h-20 rounded-full overflow-hidden shrink-0 border-2 border-white shadow-xs bg-gray-200">
+        <img [src]="avatarPreview || user?.avatar_url || 'assets/images/umeed_singh.jpg'" alt="Profile Photo"
+          class="w-full h-full object-cover" />
+      </div>
+      <div class="flex-1 min-w-0">
+        <h4 class="text-sm sm:text-base font-bold text-[#08265C] font-heading leading-tight">
+          Profile photo
+        </h4>
+        <button type="button" (click)="fileInput.click()"
+          class="text-xs sm:text-sm font-semibold text-[#087F6A] hover:text-[#066c5a] inline-flex items-center gap-1.5 cursor-pointer mt-1.5 transition-colors">
+          <i class="fa-regular fa-image text-xs"></i>
+          <span>Change photo</span>
+        </button>
+        <input #fileInput type="file" (change)="onAvatarSelected($event)" accept="image/*" class="hidden" />
+      </div>
+    </div>
+
+    <!-- Edit Form -->
+    <form [formGroup]="profileForm" (ngSubmit)="onSaveProfile()" class="flex flex-col gap-4 sm:gap-5" novalidate>
+
+      <!-- Full name -->
+      <div>
+        <label class="block text-xs sm:text-sm font-bold text-[#08265C] mb-1.5 font-heading">
+          Full name
+        </label>
+        <input formControlName="name" type="text"
+          class="w-full bg-white border rounded-[14px] px-3.5 sm:px-4 py-3 text-sm text-[#08265C] font-medium focus:outline-none transition-colors"
+          [ngClass]="profileForm.get('name')?.invalid && profileForm.get('name')?.touched ? 'border-red-400 focus:border-red-500 bg-red-50/20' : 'border-gray-200 focus:border-[#087F6A]'"
+          placeholder="Enter your full name" />
+        @if (profileForm.get('name')?.invalid && profileForm.get('name')?.touched) {
+        <p class="text-xs text-red-500 font-medium mt-1 pl-1 flex items-center gap-1">
+          <i class="fa-solid fa-circle-exclamation text-[10px]"></i>
+          <span>Full name is required (min 2 characters).</span>
+        </p>
+        }
       </div>
 
-      <!-- Edit Form -->
-      <form [formGroup]="profileForm" (ngSubmit)="onSaveProfile()" class="flex flex-col gap-4 sm:gap-5" novalidate>
-        
-        <!-- Full name -->
-        <div>
-          <label class="block text-xs sm:text-sm font-bold text-[#08265C] mb-1.5 font-heading">
-            Full name
+      <!-- Email address -->
+      <div>
+        <div class="flex items-center justify-between mb-1.5">
+          <label class="text-xs sm:text-sm font-bold text-[#08265C] font-heading">
+            Email address
           </label>
-          <input 
-            formControlName="name" 
-            type="text" 
-            class="w-full bg-white border rounded-[14px] px-3.5 sm:px-4 py-3 text-sm text-[#08265C] font-medium focus:outline-none transition-colors"
-            [ngClass]="profileForm.get('name')?.invalid && profileForm.get('name')?.touched ? 'border-red-400 focus:border-red-500 bg-red-50/20' : 'border-gray-200 focus:border-[#087F6A]'"
-            placeholder="Enter your full name"
-          />
-          @if (profileForm.get('name')?.invalid && profileForm.get('name')?.touched) {
-            <p class="text-xs text-red-500 font-medium mt-1 pl-1 flex items-center gap-1">
-              <i class="fa-solid fa-circle-exclamation text-[10px]"></i>
-              <span>Full name is required (min 2 characters).</span>
-            </p>
-          }
+          <span
+            class="bg-emerald-50 text-[#087F6A] text-[11px] font-semibold px-2 py-0.5 rounded-full border border-emerald-100 flex items-center gap-1">
+            <i class="fa-solid fa-check text-[10px]"></i> Verified
+          </span>
         </div>
-
-        <!-- Email address -->
-        <div>
-          <div class="flex items-center justify-between mb-1.5">
-            <label class="text-xs sm:text-sm font-bold text-[#08265C] font-heading">
-              Email address
-            </label>
-            <span class="bg-emerald-50 text-[#087F6A] text-[11px] font-semibold px-2 py-0.5 rounded-full border border-emerald-100 flex items-center gap-1">
-              <i class="fa-solid fa-check text-[10px]"></i> Verified
-            </span>
-          </div>
-          <div 
-            class="w-full bg-white border rounded-[14px] px-3.5 sm:px-4 py-2.5 sm:py-3 flex items-center justify-between transition-colors min-h-[48px]"
-            [ngClass]="profileForm.get('email')?.invalid && profileForm.get('email')?.touched ? 'border-red-400 bg-red-50/20' : 'border-gray-200 focus-within:border-[#087F6A]'"
-          >
-            <input 
-              formControlName="email" 
-              type="email" 
-              class="bg-transparent text-sm text-[#08265C] font-medium focus:outline-none flex-1 min-w-0 pr-2 truncate"
-              placeholder="name@example.com"
-            />
-            <button 
-              type="button" 
-              (click)="onChangeEmail()"
-              class="text-[#087F6A] hover:text-[#066c5a] font-semibold text-xs sm:text-sm cursor-pointer shrink-0 transition-colors ml-2 hover:underline"
-            >
-              Change
-            </button>
-          </div>
-          @if (profileForm.get('email')?.invalid && profileForm.get('email')?.touched) {
-            <p class="text-xs text-red-500 font-medium mt-1 pl-1 flex items-center gap-1">
-              <i class="fa-solid fa-circle-exclamation text-[10px]"></i>
-              <span>Please enter a valid email address.</span>
-            </p>
-          }
-        </div>
-
-        <!-- Mobile number -->
-        <div>
-          <div class="flex items-center justify-between mb-1.5">
-            <label class="text-xs sm:text-sm font-bold text-[#08265C] font-heading">
-              Mobile number
-            </label>
-            <span class="bg-emerald-50 text-[#087F6A] text-[11px] font-semibold px-2 py-0.5 rounded-full border border-emerald-100 flex items-center gap-1">
-              <i class="fa-solid fa-check text-[10px]"></i> Verified
-            </span>
-          </div>
-          <div 
-            class="w-full bg-white border rounded-[14px] px-3.5 sm:px-4 py-2.5 sm:py-3 flex items-center justify-between transition-colors min-h-[48px]"
-            [ngClass]="profileForm.get('phone')?.invalid && profileForm.get('phone')?.touched ? 'border-red-400 bg-red-50/20' : 'border-gray-200 focus-within:border-[#087F6A]'"
-          >
-            <div class="flex items-center flex-1 min-w-0 pr-2">
-              <span class="text-gray-500 font-semibold text-sm select-none border-r border-gray-200 pr-2.5 mr-2.5 shrink-0">+91</span>
-              <input 
-                formControlName="phone" 
-                type="tel" 
-                maxlength="10"
-                class="bg-transparent text-sm text-[#08265C] font-medium focus:outline-none w-full min-w-0"
-                placeholder="98XXXXXX32"
-              />
-            </div>
-            <button 
-              type="button" 
-              (click)="onChangePhone()"
-              class="text-[#087F6A] hover:text-[#066c5a] font-semibold text-xs sm:text-sm cursor-pointer shrink-0 transition-colors ml-2 hover:underline"
-            >
-              Change
-            </button>
-          </div>
-          @if (profileForm.get('phone')?.invalid && profileForm.get('phone')?.touched) {
-            <p class="text-xs text-red-500 font-medium mt-1 pl-1 flex items-center gap-1">
-              <i class="fa-solid fa-circle-exclamation text-[10px]"></i>
-              <span>Please enter a valid 10-digit mobile number.</span>
-            </p>
-          }
-        </div>
-
-        <!-- Action buttons -->
-        <div class="flex flex-col sm:flex-row-reverse gap-3 pt-3 mt-1">
-          <button 
-            type="submit" 
-            class="w-full bg-[#087F6A] hover:bg-[#066c5a] active:scale-[0.99] text-white font-bold text-sm sm:text-base py-3.5 sm:py-4 rounded-[16px] shadow-xs font-heading cursor-pointer transition-all text-center"
-          >
-            Save changes
-          </button>
-          <button 
-            type="button" 
-            (click)="toggleEdit()"
-            class="w-full bg-white hover:bg-gray-50 text-[#08265C] font-semibold text-sm sm:text-base py-3.5 sm:py-4 rounded-[16px] border border-gray-200 shadow-2xs font-heading cursor-pointer transition-all text-center"
-          >
-            Cancel
+        <div
+          class="w-full bg-white border rounded-[14px] px-3.5 sm:px-4 py-2.5 sm:py-3 flex items-center justify-between transition-colors min-h-[48px]"
+          [ngClass]="profileForm.get('email')?.invalid && profileForm.get('email')?.touched ? 'border-red-400 bg-red-50/20' : 'border-gray-200 focus-within:border-[#087F6A]'">
+          <input formControlName="email" type="email"
+            class="bg-transparent text-sm text-[#08265C] font-medium focus:outline-none flex-1 min-w-0 pr-2 truncate"
+            placeholder="name@example.com" />
+          <button type="button" (click)="onChangeEmail()"
+            class="text-[#087F6A] hover:text-[#066c5a] font-semibold text-xs sm:text-sm cursor-pointer shrink-0 transition-colors ml-2 hover:underline">
+            Change
           </button>
         </div>
-      </form>
+        @if (profileForm.get('email')?.invalid && profileForm.get('email')?.touched) {
+        <p class="text-xs text-red-500 font-medium mt-1 pl-1 flex items-center gap-1">
+          <i class="fa-solid fa-circle-exclamation text-[10px]"></i>
+          <span>Please enter a valid email address.</span>
+        </p>
+        }
+      </div>
 
-    </main>
+      <!-- Mobile number -->
+      <div>
+        <div class="flex items-center justify-between mb-1.5">
+          <label class="text-xs sm:text-sm font-bold text-[#08265C] font-heading">
+            Mobile number
+          </label>
+          <span
+            class="bg-emerald-50 text-[#087F6A] text-[11px] font-semibold px-2 py-0.5 rounded-full border border-emerald-100 flex items-center gap-1">
+            <i class="fa-solid fa-check text-[10px]"></i> Verified
+          </span>
+        </div>
+        <div
+          class="w-full bg-white border rounded-[14px] px-3.5 sm:px-4 py-2.5 sm:py-3 flex items-center justify-between transition-colors min-h-[48px]"
+          [ngClass]="profileForm.get('phone')?.invalid && profileForm.get('phone')?.touched ? 'border-red-400 bg-red-50/20' : 'border-gray-200 focus-within:border-[#087F6A]'">
+          <div class="flex items-center flex-1 min-w-0 pr-2">
+            <span
+              class="text-gray-500 font-semibold text-sm select-none border-r border-gray-200 pr-2.5 mr-2.5 shrink-0">+91</span>
+            <input formControlName="phone" type="tel" maxlength="10"
+              class="bg-transparent text-sm text-[#08265C] font-medium focus:outline-none w-full min-w-0"
+              placeholder="98XXXXXX32" />
+          </div>
+          <button type="button" (click)="onChangePhone()"
+            class="text-[#087F6A] hover:text-[#066c5a] font-semibold text-xs sm:text-sm cursor-pointer shrink-0 transition-colors ml-2 hover:underline">
+            Change
+          </button>
+        </div>
+        @if (profileForm.get('phone')?.invalid && profileForm.get('phone')?.touched) {
+        <p class="text-xs text-red-500 font-medium mt-1 pl-1 flex items-center gap-1">
+          <i class="fa-solid fa-circle-exclamation text-[10px]"></i>
+          <span>Please enter a valid 10-digit mobile number.</span>
+        </p>
+        }
+      </div>
+
+      <!-- Action buttons -->
+      <div class="flex flex-col sm:flex-row-reverse gap-3 pt-3 mt-1">
+        <button type="submit"
+          class="w-full bg-[#087F6A] hover:bg-[#066c5a] active:scale-[0.99] text-white font-bold text-sm sm:text-base py-3.5 sm:py-4 rounded-[16px] shadow-xs font-heading cursor-pointer transition-all text-center">
+          Save changes
+        </button>
+        <button type="button" (click)="toggleEdit()"
+          class="w-full bg-white hover:bg-gray-50 text-[#08265C] font-semibold text-sm sm:text-base py-3.5 sm:py-4 rounded-[16px] border border-gray-200 shadow-2xs font-heading cursor-pointer transition-all text-center">
+          Cancel
+        </button>
+      </div>
+    </form>
+
+  </main>
   }
 
   <!-- Choose Cause Component Modal (Connected to Change cause) -->
-  <app-choose-cause 
-    [isOpen]="isChooseCauseOpen" 
-    [currentCauseId]="supportedCause?.id" 
-    (causeSelected)="onCauseSelected($event)" 
-    (close)="closeChooseCause()"
-  ></app-choose-cause>
+  <app-choose-cause [isOpen]="isChooseCauseOpen" [currentCauseId]="supportedCause?.id"
+    (causeSelected)="onCauseSelected($event)" (close)="closeChooseCause()"></app-choose-cause>
 
   <!-- OTP Modal for Email / Phone Change Verification -->
   @if (showOtpModal) {
-    <div class="fixed inset-0 bg-black/60 backdrop-blur-xs z-[100] flex items-center justify-center p-4">
-      <div class="bg-white rounded-[24px] max-w-sm w-full p-6 shadow-2xl relative animate-in fade-in zoom-in-95 duration-200">
-        <button (click)="closeOtpModal()" class="absolute top-4 right-4 text-gray-400 hover:text-gray-600 cursor-pointer">
-          <i class="fa-solid fa-xmark text-lg"></i>
-        </button>
-        <div class="w-12 h-12 rounded-full bg-emerald-50 text-[#087F6A] flex items-center justify-center text-xl mb-3 mx-auto">
-          <i class="fa-solid" [ngClass]="otpChangeType === 'phone' ? 'fa-mobile-screen-button' : 'fa-envelope-circle-check'"></i>
-        </div>
-        <h3 class="text-lg font-bold text-[#08265C] text-center font-heading mb-1">
-          Verify {{ otpChangeType === 'phone' ? 'Mobile Number' : 'Email' }}
-        </h3>
-        <p class="text-xs text-gray-500 text-center mb-4">
-          Enter 6-digit code sent to <span class="font-medium text-[#08265C]">{{ otpChangeType === 'phone' ? '+91 ' + pendingPhoneUpdate : pendingEmailUpdate }}</span>
-          <span class="block text-[11px] text-emerald-600 mt-1 font-semibold">(For testing, use code: 123456)</span>
-        </p>
-        <form [formGroup]="otpForm" (ngSubmit)="verifyOtp()">
-          <input 
-            formControlName="otp" 
-            type="text" 
-            maxlength="6" 
-            placeholder="000000"
-            class="w-full text-center tracking-[0.5em] text-xl font-bold py-3 border rounded-[14px] focus:outline-none mb-1 transition-colors"
-            [ngClass]="otpForm.get('otp')?.invalid && otpForm.get('otp')?.touched ? 'border-red-400 bg-red-50/20' : 'border-gray-200 focus:border-[#087F6A]'"
-          />
-          @if (otpForm.get('otp')?.invalid && otpForm.get('otp')?.touched) {
-            <p class="text-xs text-red-500 text-center mb-3">Please enter a valid 6-digit code</p>
-          } @else {
-            <div class="mb-3"></div>
-          }
-          <button 
-            type="submit" 
-            class="w-full bg-[#087F6A] hover:bg-[#066c5a] text-white font-bold py-3.5 rounded-[14px] font-heading cursor-pointer transition-colors text-center"
-          >
-            Verify & Save
-          </button>
-        </form>
+  <div class="fixed inset-0 bg-black/60 backdrop-blur-xs z-[100] flex items-center justify-center p-4">
+    <div
+      class="bg-white rounded-[24px] max-w-sm w-full p-6 shadow-2xl relative animate-in fade-in zoom-in-95 duration-200">
+      <button (click)="closeOtpModal()" class="absolute top-4 right-4 text-gray-400 hover:text-gray-600 cursor-pointer">
+        <i class="fa-solid fa-xmark text-lg"></i>
+      </button>
+      <div
+        class="w-12 h-12 rounded-full bg-emerald-50 text-[#087F6A] flex items-center justify-center text-xl mb-3 mx-auto">
+        <i class="fa-solid"
+          [ngClass]="otpChangeType === 'phone' ? 'fa-mobile-screen-button' : 'fa-envelope-circle-check'"></i>
       </div>
+      <h3 class="text-lg font-bold text-[#08265C] text-center font-heading mb-1">
+        Verify {{ otpChangeType === 'phone' ? 'Mobile Number' : 'Email' }}
+      </h3>
+      <p class="text-xs text-gray-500 text-center mb-4">
+        Enter 6-digit code sent to <span class="font-medium text-[#08265C]">{{ otpChangeType === 'phone' ? '+91 ' +
+          pendingPhoneUpdate : pendingEmailUpdate }}</span>
+        <span class="block text-[11px] text-emerald-600 mt-1 font-semibold">(For testing, use code: 123456)</span>
+      </p>
+      <form [formGroup]="otpForm" (ngSubmit)="verifyOtp()">
+        <input formControlName="otp" type="text" maxlength="6" placeholder="000000"
+          class="w-full text-center tracking-[0.5em] text-xl font-bold py-3 border rounded-[14px] focus:outline-none mb-1 transition-colors"
+          [ngClass]="otpForm.get('otp')?.invalid && otpForm.get('otp')?.touched ? 'border-red-400 bg-red-50/20' : 'border-gray-200 focus:border-[#087F6A]'" />
+        @if (otpForm.get('otp')?.invalid && otpForm.get('otp')?.touched) {
+        <p class="text-xs text-red-500 text-center mb-3">Please enter a valid 6-digit code</p>
+        } @else {
+        <div class="mb-3"></div>
+        }
+        <button type="submit"
+          class="w-full bg-[#087F6A] hover:bg-[#066c5a] text-white font-bold py-3.5 rounded-[14px] font-heading cursor-pointer transition-colors text-center">
+          Verify & Save
+        </button>
+      </form>
     </div>
+  </div>
   }
 
   <app-footer></app-footer>

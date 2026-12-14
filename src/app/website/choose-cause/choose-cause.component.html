@@ -54,7 +54,7 @@
             <!-- Image container with radio overlay -->
             <div
               class="rounded-xl overflow-hidden h-24 sm:h-28 md:h-32 lg:h-36 w-full relative mb-1.5 bg-black/10 shrink-0">
-              <img [src]="cause.image" [alt]="cause.title" class="w-full h-full object-cover grayscale brightness-95" />
+              <img [src]="cause.image" [alt]="cause.title" class="w-full h-full object-cover" />
 
               <!-- Radio Check Indicator -->
               @if (selectedId === cause.id) {

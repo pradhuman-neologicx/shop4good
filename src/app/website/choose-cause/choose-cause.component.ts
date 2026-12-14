@@ -31,7 +31,7 @@ export class ChooseCauseComponent implements OnInit, OnChanges {
       title: 'Child Education',
       subtitle: 'Brighter minds for a brighter tomorrow',
       foundation: 'Spreading Smiles',
-      image: 'assets/images/Kids card photo.jpg',
+      image: 'assets/images/Smiling_Classroom.png',
       bgColor: '#1e3a8a'
     },
     {
@@ -39,7 +39,7 @@ export class ChooseCauseComponent implements OnInit, OnChanges {
       title: 'Women Empowerment',
       subtitle: 'Stronger Women Build Stronger Communities',
       foundation: 'PraveenLata Sansthan Foundation',
-      image: 'assets/images/Women card image.jpg',
+      image: 'assets/images/women.png',
       bgColor: '#d2386c'
     },
     {
@@ -47,7 +47,7 @@ export class ChooseCauseComponent implements OnInit, OnChanges {
       title: 'Senior Citizen Care',
       subtitle: 'Respect, care and a more dignified tomorrow.',
       foundation: 'The Earth Saviours Foundation',
-      image: 'assets/images/Senior Citizen Card Image.jpg',
+      image: 'assets/images/senior.png',
       bgColor: '#4a8dd6'
     },
     {
@@ -55,7 +55,7 @@ export class ChooseCauseComponent implements OnInit, OnChanges {
       title: 'Animal Welfare',
       subtitle: 'Better care for happier companions.',
       foundation: 'Friendicoes SECA',
-      image: 'assets/images/Dog Card photo.jpg',
+      image: 'assets/images/pets.png',
       bgColor: '#245e55'
     }
   ];

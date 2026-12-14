@@ -23,7 +23,7 @@ export class CausesNewComponent implements OnInit {
       subtitle: 'Every child deserves a classroom',
       description: 'Support NGOs building schools, providing scholarships, and training teachers in underserved communities.',
       foundation: 'Spreading Smiles',
-      image: 'assets/images/Kids card photo.jpg',
+      image: 'assets/images/Smiling_Classroom.png',
       bgColor: '#1e3a8a' 
     },
     {
@@ -32,7 +32,7 @@ export class CausesNewComponent implements OnInit {
       subtitle: 'Strength in every woman',
       description: 'Back programmes that provide skills training, legal aid, and economic independence to women.',
       foundation: 'PraveenLata Sansthan Foundation',
-      image: 'assets/images/Women card image.jpg',
+      image: 'assets/images/women.png',
       bgColor: '#d2386c'
     },
     {
@@ -41,7 +41,7 @@ export class CausesNewComponent implements OnInit {
       subtitle: 'Compassion and support for the elderly',
       description: 'Help us give the elderly the comfort of aging with dedicated help they can trust.',
       foundation: 'The Earth Saviours Foundation',
-      image: 'assets/images/Senior Citizen Card Image.jpg',
+      image: 'assets/images/senior.png',
       bgColor: '#4a8dd6' 
     },
     {
@@ -50,7 +50,7 @@ export class CausesNewComponent implements OnInit {
       subtitle: 'Compassion for every creature',
       description: 'Support rescue shelters, spay-neuter drives, and wildlife conservation efforts.',
       foundation: 'Friendicoes SECA',
-      image: 'assets/images/Dog Card photo.jpg',
+      image: 'assets/images/pets.png',
       bgColor: '#245e55'
     }
   ];

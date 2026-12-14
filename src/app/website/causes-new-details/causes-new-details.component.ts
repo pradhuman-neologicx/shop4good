@@ -89,7 +89,7 @@ export class CausesNewDetailsComponent implements OnInit {
       title: 'Child Education',
       subtitle: 'Every Child Deserves a Brighter Tomorrow.',
       foundation: 'Spreading Smiles',
-      image: 'assets/images/Kids card photo.jpg',
+      image: 'assets/images/Smiling_Classroom.png',
       bgColor: '#1e3a8a',
       description: 'A brighter future begins with the opportunity to learn. Every child deserves the chance to dream, discover, and build a future filled with possibilities. Yet, for many children, access to quality education remains a distant dream. At Shop4Goods, we believe education is more than a fundamental right—it is the foundation of opportunity, independence, and lasting change.\n\nBy supporting child education, we help open doors to knowledge, nurture young minds, and empower the next generation to shape a better world.',
       quotes: 'Because when we educate a child, we empower a lifetime.',
@@ -100,7 +100,7 @@ export class CausesNewDetailsComponent implements OnInit {
       title: 'Women Empowerment',
       subtitle: 'Empower Her, Empower the World',
       foundation: 'PraveenLata Sansthan Foundation',
-      image: 'assets/images/Women card image.jpg',
+      image: 'assets/images/women.png',
       bgColor: '#d2386c',
       description: 'When women rise, communities thrive. Every woman deserves the freedom to dream big, the opportunity to achieve her ambitions, and the confidence to shape her own future. Yet, countless women continue to face barriers to education, financial independence, equal opportunities, and self-expression.\n\nShop4Goods believes that empowering women means creating opportunities for them to lead, grow, and thrive on their own terms. By supporting women empowerment, we champion equality, strengthen families, and help build a society where every woman has the power to realize her potential.',
       quotes: "Because an empowered woman doesn't just change her life—she can change the world.",
@@ -111,7 +111,7 @@ export class CausesNewDetailsComponent implements OnInit {
       title: 'Senior Citizen Care',
       subtitle: 'Every Elder Deserves Dignity and Love.',
       foundation: 'The Earth Saviours Foundation',
-      image: 'assets/images/Senior Citizen Card Image.jpg',
+      image: 'assets/images/senior.png',
       bgColor: '#4a8dd6',
       description: "They spent a lifetime caring for others. Now, it's our turn. Our senior citizens carry a lifetime of memories, wisdom, sacrifices, and stories that have helped shape our families and communities. They deserve more than gratitude—they deserve respect, companionship, comfort, and compassionate care.\n\nAt Shop4Goods, we believe that growing older should never mean feeling forgotten or alone. Through our commitment to senior citizen care, we aspire to support a world where every elder feels valued, protected, included, and loved.",
       quotes: 'Because age may change a life, but it should never diminish its worth.',
@@ -122,7 +122,7 @@ export class CausesNewDetailsComponent implements OnInit {
       title: 'Animal Welfare',
       subtitle: 'Every Life Deserves Kindness.',
       foundation: 'Friendicoes SECA',
-      image: 'assets/images/Dog Card photo.jpg',
+      image: 'assets/images/pets.png',
       bgColor: '#245e55',
       description: 'They may not have a voice, but they deserve to be heard. Animals bring companionship, joy, and balance to our world, yet many face hunger, abandonment, neglect, and suffering. Every animal deserves a life free from cruelty, with access to food, shelter, protection, and compassionate care.\n\nAt Shop4Goods, we believe kindness should extend to every living being. By supporting animal welfare, we stand for responsible care, humane treatment, and a world where compassion guides the way we treat the animals who share our planet.',
       quotes: 'Because kindness has no species, and compassion should have no boundaries.',
@@ -348,7 +348,7 @@ export class CausesNewDetailsComponent implements OnInit {
         badge: 'Our cause',
         subtitle: 'Every Life Deserves Kindness.',
         cover_image_url: 'assets/images/banner-pets.png',
-        images: ['assets/images/Dog Card photo.jpg'],
+        images: ['assets/images/pets.png'],
         web_link: 'https://friendicoes.org/',
         web_link_name: 'Friendicoes SECA',
         stats: [
@@ -369,7 +369,7 @@ export class CausesNewDetailsComponent implements OnInit {
         },
         bgColor: '#245e55',
         impactStory: {
-          image: 'assets/images/3974b9a0688a2a111c798f118707a04eefd027aa.png',
+          image: 'assets/images/pet_impact_story.jpg',
           tag: 'IMPACT STORY',
           quote: 'Every life, no matter how small, matters.',
           bgColor: '#245e55'
@@ -394,8 +394,8 @@ At Shop4Goods, we believe kindness should extend to every living being. By suppo
         slug: 'kids-education',
         badge: 'Our cause',
         subtitle: 'Every Child Deserves a Brighter Tomorrow.',
-        cover_image_url: 'assets/images/banner-kids.png',
-        images: ['assets/images/Kids card photo.jpg'],
+        cover_image_url: 'assets/images/Joyful_Classroom.png',
+        images: ['assets/images/Smiling_Classroom.png'],
         web_link: 'https://www.spreadingsmilesnathupur.org',
         web_link_name: 'Spreading Smiles Foundation',
         stats: [
@@ -416,7 +416,7 @@ At Shop4Goods, we believe kindness should extend to every living being. By suppo
         },
         bgColor: '#1e3a8a',
         impactStory: {
-          image: 'assets/images/cc81b811bb1cdb869786fe9f853ae5a6d1184f89.png',
+          image: 'assets/images/kids_impact_story.jpg',
           tag: 'IMPACT STORY',
           quote: 'Education opens doors to endless possibilities.',
           bgColor: '#1e3a8a'
@@ -442,7 +442,7 @@ By supporting child education, we help open doors to knowledge, nurture young mi
         badge: 'Our cause',
         subtitle: 'Empower Her, Empower the World',
         cover_image_url: 'assets/images/banner-women.png',
-        images: ['assets/images/Women card image.jpg'],
+        images: ['assets/images/women.png'],
         web_link: 'https://pls-ngo.org/',
         web_link_name: 'PraveenLata Sansthan Foundation',
         stats: [
@@ -463,7 +463,7 @@ By supporting child education, we help open doors to knowledge, nurture young mi
         },
         bgColor: '#d2386c',
         impactStory: {
-          image: 'assets/images/b10176811492927d6241054c868b168d16c6af4e.png',
+          image: 'assets/images/women_impact_story.jpg',
           tag: 'IMPACT STORY',
           quote: 'When women grow, communities thrive.',
           bgColor: '#d2386c'
@@ -489,7 +489,7 @@ Shop4Goods believes that empowering women means creating opportunities for them 
         badge: 'Our cause',
         subtitle: 'Every Elder Deserves Dignity and Love.',
         cover_image_url: 'assets/images/banner-elder.png',
-        images: ['assets/images/Senior Citizen Card Image.jpg'],
+        images: ['assets/images/senior.png'],
         web_link: 'https://earthsaviours.in/',
         web_link_name: 'The Earth Saviours Foundation',
         stats: [
@@ -510,7 +510,7 @@ Shop4Goods believes that empowering women means creating opportunities for them 
         },
         bgColor: '#4a8dd6',
         impactStory: {
-          image: 'assets/images/d3f2563f455e58bf105b9c450b3aee8a40e12f0f.png',
+          image: 'assets/images/senior_impact_story.jpg',
           tag: 'IMPACT STORY',
           quote: 'Because they cared for us, now it’s our turn.',
           bgColor: '#4a8dd6'
